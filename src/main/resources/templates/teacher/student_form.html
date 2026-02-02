@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Form</title>
+    <link rel="stylesheet" th:href="@{/css/minimal.css}">
+</head>
+<body>
+    <div class="container container-small">
+        <h1 th:text="${student.id == null ? 'Add New Student' : 'Edit Student'}">Student Form</h1>
+
+        <div class="nav-links">
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/teacher/students}">Students</a>
+        </div>
+
+        <form th:action="@{/teacher/students}" th:object="${student}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="form-group">
+                <label for="username">Username *</label>
+                <input type="text" id="username" th:field="*{username}" required/>
+            </div>
+
+            <div class="form-group" th:if="${student.id == null}">
+                <label for="password">Password *</label>
+                <input type="password" id="password" th:field="*{password}" required/>
+            </div>
+
+            <div class="form-group" th:if="${student.id != null}">
+                <label for="password">Password (leave blank to keep unchanged)</label>
+                <input type="password" id="password" th:field="*{password}"/>
+            </div>
+
+            <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" th:field="*{firstName}" required/>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" th:field="*{lastName}" required/>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">Student ID *</label>
+                <input type="text" id="studentId" th:field="*{studentId}" required/>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" th:field="*{email}"/>
+            </div>
+
+            <div class="form-group">
+                <label for="phoneNumber">Phone Number</label>
+                <input type="text" id="phoneNumber" th:field="*{phoneNumber}"/>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" name="departmentId">
+                    <option value="">-- Select Department --</option>
+                    <option th:each="dept : ${departments}"
+                            th:value="${dept.id}"
+                            th:selected="${student.department != null && student.department.id == dept.id}"
+                            th:text="${dept.name}">Department</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-success">Save Student</button>
+                <a th:href="@{/teacher/students}" class="btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

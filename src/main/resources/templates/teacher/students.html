@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students</title>
+    <link rel="stylesheet" th:href="@{/css/minimal.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Manage Students</h1>
+
+        <div class="nav-links">
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/teacher/departments}">Departments</a>
+            <a th:href="@{/teacher/courses}">Courses</a>
+        </div>
+
+        <div class="text-center mb-20">
+            <a th:href="@{/teacher/students/new}" class="btn btn-success">Add New Student</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Student ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="student : ${students}">
+                    <td th:text="${student.id}">1</td>
+                    <td th:text="${student.username}">user</td>
+                    <td th:text="${student.studentId}">S001</td>
+                    <td th:text="${student.firstName}">First</td>
+                    <td th:text="${student.lastName}">Last</td>
+                    <td th:text="${student.department != null ? student.department.name : 'N/A'}">Dept</td>
+                    <td class="table-actions">
+                        <a th:href="@{/teacher/students/edit/{id}(id=${student.id})}">Edit</a>
+                        <a th:href="@{/teacher/students/{id}/enrollments(id=${student.id})}">Enrollments</a>
+                        <a th:href="@{/teacher/students/delete/{id}(id=${student.id})}" class="btn-danger"
+                           onclick="return confirm('Are you sure you want to delete this student?')">Delete</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(students)}">
+                    <td colspan="7" class="empty-state">No students found. Add your first student!</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

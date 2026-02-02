@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="stylesheet" th:href="@{/css/minimal.css}">
+</head>
+<body>
+    <div class="container container-medium">
+        <h1>My Profile</h1>
+
+        <div class="nav-links">
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/student/courses}">My Courses</a>
+        </div>
+
+        <div th:if="${student != null}" style="max-width: 600px; margin: 20px auto; background: #f9f9f9; padding: 20px; border-radius: 4px;">
+            <h2>Student Information</h2>
+            <p><strong>Username:</strong> <span th:text="${student.username}">User</span></p>
+            <p><strong>Student ID:</strong> <span th:text="${student.studentId}">ID</span></p>
+            <p><strong>First Name:</strong> <span th:text="${student.firstName}">First</span></p>
+            <p><strong>Last Name:</strong> <span th:text="${student.lastName}">Last</span></p>
+            <p><strong>Email:</strong> <span th:text="${student.email != null ? student.email : 'N/A'}">Email</span></p>
+            <p><strong>Phone Number:</strong> <span th:text="${student.phoneNumber != null ? student.phoneNumber : 'N/A'}">Phone</span></p>
+            <p><strong>Department:</strong> <span th:text="${student.department != null ? student.department.name : 'Not Assigned'}">Dept</span></p>
+            <p><strong>Enrolled Courses:</strong> <span th:text="${student.enrolledCourses.size()}">0</span> courses</p>
+        </div>
+
+        <p th:if="${student == null}" class="empty-state">
+            Student profile not found.
+        </p>
+
+        <div class="text-center mt-20">
+            <p><em>Note: Students cannot modify their profile. Please contact your teacher for any changes.</em></p>
+        </div>
+    </div>
+</body>
+</html>

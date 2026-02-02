@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses</title>
+    <link rel="stylesheet" th:href="@{/css/minimal.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>My Enrolled Courses</h1>
+
+        <div class="nav-links">
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/student/profile}">My Profile</a>
+        </div>
+
+        <table th:if="${courses != null and !courses.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Credits</th>
+                    <th>Teacher</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="course : ${courses}">
+                    <td th:text="${course.code}">CS101</td>
+                    <td th:text="${course.name}">Course Name</td>
+                    <td th:text="${course.credits}">3</td>
+                    <td th:text="${course.teacher != null ? course.teacher.firstName + ' ' + course.teacher.lastName : 'N/A'}">Teacher</td>
+                    <td th:text="${course.description}">Description</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${courses == null or courses.isEmpty()}" class="empty-state">
+            You are not enrolled in any courses yet. Please contact your teacher to enroll in courses.
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/minimal.css}">
+</head>
+<body>
+    <div class="container container-medium">
+        <h1>Student Management System</h1>
+        <p class="text-center">Welcome, <strong sec:authentication="name">User</strong>!</p>
+
+        <div sec:authorize="hasRole('TEACHER')">
+            <h2 class="text-center">Teacher Dashboard</h2>
+            <div style="max-width: 400px; margin: 30px auto;">
+                <div class="mb-20"><a th:href="@{/teacher/profile}" class="btn" style="width: 100%; text-align: center; display: block;">Edit My Profile</a></div>
+                <div class="mb-20"><a th:href="@{/teacher/students}" class="btn" style="width: 100%; text-align: center; display: block;">Manage Students</a></div>
+                <div class="mb-20"><a th:href="@{/teacher/departments}" class="btn" style="width: 100%; text-align: center; display: block;">Manage Departments</a></div>
+                <div class="mb-20"><a th:href="@{/teacher/courses}" class="btn" style="width: 100%; text-align: center; display: block;">Manage Courses</a></div>
+            </div>
+        </div>
+
+        <div sec:authorize="hasRole('STUDENT')">
+            <h2 class="text-center">Student Dashboard</h2>
+            <div style="max-width: 400px; margin: 30px auto;">
+                <div class="mb-20"><a th:href="@{/student/profile}" class="btn" style="width: 100%; text-align: center; display: block;">My Profile</a></div>
+                <div class="mb-20"><a th:href="@{/student/courses}" class="btn" style="width: 100%; text-align: center; display: block;">My Enrolled Courses</a></div>
+            </div>
+        </div>
+
+        <div class="text-center mt-20">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn-danger">Logout</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Student Enrollments</title>
+    <link rel="stylesheet" th:href="@{/css/minimal.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Manage Course Enrollments</h1>
+        <p class="text-center">
+            Student: <strong th:text="${student.firstName + ' ' + student.lastName}">Student Name</strong>
+            (<span th:text="${student.studentId}">ID</span>)
+        </p>
+
+        <div class="nav-links">
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/teacher/students}">Students</a>
+        </div>
+
+        <h2>Enrolled Courses</h2>
+        <table th:if="${enrolledCourses != null and !enrolledCourses.empty}">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Course Name</th>
+                    <th>Teacher</th>
+                    <th>Credits</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="course : ${enrolledCourses}">
+                    <td th:text="${course.code}">CS101</td>
+                    <td th:text="${course.name}">Course</td>
+                    <td th:text="${course.teacher != null ? course.teacher.firstName + ' ' + course.teacher.lastName : 'N/A'}">Teacher</td>
+                    <td th:text="${course.credits}">3</td>
+                    <td class="table-actions">
+                        <form th:action="@{/teacher/students/{studentId}/unenroll/{courseId}(studentId=${student.id},courseId=${course.id})}"
+                              method="post" style="display: inline;">
+                            <button type="submit" class="btn-danger"
+                                    onclick="return confirm('Remove this enrollment?')">Unenroll</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p th:if="${enrolledCourses == null or enrolledCourses.empty}" class="empty-state">
+            No enrolled courses yet.
+        </p>
+
+        <h2 class="mt-20">Available Courses</h2>
+        <table th:if="${availableCourses != null and !availableCourses.empty}">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Course Name</th>
+                    <th>Teacher</th>
+                    <th>Credits</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="course : ${availableCourses}">
+                    <td th:text="${course.code}">CS101</td>
+                    <td th:text="${course.name}">Course</td>
+                    <td th:text="${course.teacher != null ? course.teacher.firstName + ' ' + course.teacher.lastName : 'N/A'}">Teacher</td>
+                    <td th:text="${course.credits}">3</td>
+                    <td class="table-actions">
+                        <form th:action="@{/teacher/students/{studentId}/enroll/{courseId}(studentId=${student.id},courseId=${course.id})}"
+                              method="post" style="display: inline;">
+                            <button type="submit" class="btn-success">Enroll</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p th:if="${availableCourses == null or availableCourses.empty}" class="empty-state">
+            All courses are enrolled or no courses available.
+        </p>
+    </div>
+</body>
+</html>

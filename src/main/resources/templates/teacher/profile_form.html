@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" th:href="@{/css/minimal.css}">
+</head>
+<body>
+    <div class="container container-small">
+        <h1>Edit My Profile</h1>
+
+        <div class="nav-links">
+            <a th:href="@{/dashboard}">Dashboard</a>
+        </div>
+
+        <form th:action="@{/teacher/profile}" th:object="${teacher}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+            <input type="hidden" th:field="*{username}"/>
+            <input type="hidden" th:field="*{role}"/>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" th:value="*{username}" disabled/>
+                <small>Username cannot be changed</small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">New Password (leave blank to keep unchanged)</label>
+                <input type="password" id="password" th:field="*{password}"/>
+            </div>
+
+            <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" th:field="*{firstName}" required/>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" th:field="*{lastName}" required/>
+            </div>
+
+            <div class="form-group">
+                <label for="designation">Designation</label>
+                <input type="text" id="designation" th:field="*{designation}" placeholder="e.g., Professor, Lecturer"/>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" th:field="*{email}"/>
+            </div>
+
+            <div class="form-group">
+                <label for="phoneNumber">Phone Number</label>
+                <input type="text" id="phoneNumber" th:field="*{phoneNumber}"/>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" th:field="*{department}">
+                    <option value="">-- Select Department --</option>
+                    <option th:each="dept : ${departments}" th:value="${dept.id}" th:text="${dept.name}">Dept</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-success">Update Profile</button>
+                <a th:href="@{/dashboard}" class="btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
