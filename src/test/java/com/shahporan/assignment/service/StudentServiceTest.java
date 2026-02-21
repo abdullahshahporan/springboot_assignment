@@ -12,6 +12,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+// Unit Test: Tests StudentService logic with mocked repository
 class StudentServiceTest {
     @Mock
     private StudentRepository studentRepository;
@@ -24,13 +25,37 @@ class StudentServiceTest {
     }
 
     @Test
-    void testFindStudentById() {
+    void testGetStudentById_Found() {
         Student student = new Student();
         student.setId(1L);
         when(studentRepository.findById(1L)).thenReturn(Optional.of(student));
-        Optional<Student> found = studentService.findStudentById(1L);
-        assertTrue(found.isPresent());
-        assertEquals(1L, found.get().getId());
+
+        Student found = studentService.getStudentById(1L);
+
+        assertNotNull(found);
+        assertEquals(1L, found.getId());
+        verify(studentRepository).findById(1L);
+    }
+
+    @Test
+    void testGetStudentById_NotFound() {
+        when(studentRepository.findById(99L)).thenReturn(Optional.empty());
+
+        Student found = studentService.getStudentById(99L);
+
+        assertNull(found);
+    }
+
+    @Test
+    void testGetStudentByUsername() {
+        Student student = new Student();
+        student.setUsername("john");
+        when(studentRepository.findByUsername("john")).thenReturn(Optional.of(student));
+
+        Student found = studentService.getStudentByUsername("john");
+
+        assertNotNull(found);
+        assertEquals("john", found.getUsername());
     }
 }
 

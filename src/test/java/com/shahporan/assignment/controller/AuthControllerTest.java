@@ -1,17 +1,27 @@
 package com.shahporan.assignment.controller;
 
-import com.shahporan.assignment.controller.AuthController;
 import org.junit.jupiter.api.Test;
-import org.springframework.ui.Model;
-
 import static org.junit.jupiter.api.Assertions.*;
 
+// Unit Test: Tests AuthController methods directly (no Spring context)
 class AuthControllerTest {
+
     @Test
-    void testLoginPage() {
+    void testLoginReturnsLoginView() {
         AuthController controller = new AuthController();
-        String view = controller.loginPage();
-        assertEquals("login", view);
+        assertEquals("login", controller.login());
+    }
+
+    @Test
+    void testDashboardReturnsDashboardView() {
+        AuthController controller = new AuthController();
+        assertEquals("dashboard", controller.dashboard());
+    }
+
+    @Test
+    void testRootRedirectsToLogin() {
+        AuthController controller = new AuthController();
+        assertEquals("redirect:/login", controller.root());
     }
 }
 
